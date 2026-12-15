@@ -89,7 +89,16 @@ runs:
 
         echo "Updated dependencies:"
         echo "$UPDATED_DEPS"
-        echo "updated_deps=$UPDATED_DEPS" >> $GITHUB_OUTPUT
+
+        # Générer un délimiteur unique
+        DELIMITER="ghadelimiter_$(cat /proc/sys/kernel/random/uuid)"
+
+        # Écrire l'output multiligne dans GitHub Actions
+        {
+          echo "updated_deps<<$DELIMITER"
+          echo "$UPDATED_DEPS"
+          echo "$DELIMITER"
+        } >> "$GITHUB_OUTPUT"
 
     - name: Update release dependencies
       if: inputs.update_type == 'release'
